@@ -157,6 +157,32 @@ const doesNotWork = (val: number, data: IWorksData, done: (result: number) => nu
 };
 ```
 
+# @gondel/plugin-react
+
+## Components render method is missing
+
+#### Why does this error occur?
+This means your extended `GondelReactComponent` does not have a render method which causes the error.
+
+#### How can I solve this issue?
+Add a public method `render()` to your custom component.
+
+```ts
+import * as React from 'react';
+import { GondelReactComponent } from '@gondel/plugin-react';
+
+// this will fail, because render method is missing
+class Fails extends GondelReactComponent<any> {
+    doSomething() {}
+}
+
+class Works extends GondelReactComponent<any> {
+    public render() {
+        return <h1>Hello World!</h1>
+    }
+}
+```
+
 # @gondel/plugin-media-queries
 
 ## Smallest viewport must not be Infinity
