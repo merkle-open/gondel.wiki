@@ -43,3 +43,29 @@ class Form extends React.Component<{}> {
 > This error occurs in the `GondelDecorators#EventListener` method
 
 Invalid handler name '${handler}' use '_${handler}' instead.
+
+### Invalid event name
+
+> This error occurs in the `GondelEventEmitter#triggerPublicEvent` method.
+
+#### Why does this error occur?
+The event you'd like to trigger may not be valid in terms of Gondel's event guidelines. 
+
+#### How can I fix this issue?
+Make sure your public event starts with the namespace of the component, followed by the event. The string must be written camelCase.
+
+```ts
+import { GondelComponent, Component } from '@gondel/core';
+
+@Component('MyComponent', 'myNamespace')
+class Something extends GondelComponent {
+    _triggerPublicEvent() {
+        // wrong, doesn't use the right namespace/convention
+        triggerPublicEvent('myEvent'); 
+        triggerPublicEvent('myNamespacemyEvent'); 
+
+        // this is the correct way!
+        triggerPublicEvent('myNamespaceMyEvent'); 
+    }
+}
+```
