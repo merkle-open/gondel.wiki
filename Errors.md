@@ -1,14 +1,45 @@
+## @gondel/core
+
+All error descriptions below are related to the `@gondel/core` package.
 
 ### Boot failed, <component> is not registered
-> This error occurs in `@gondel/core` at `GondelComponentStarter#constructComponent`
+> This error occurs in the `GondelComponentStarter#constructComponent` method
 
 tbd.
 
 ### Component not found in DOM
-> This error occurs in `@gondel/core` at `GondelDomUtils#getComponentByDomNode`
+> This error occurs in the `GondelDomUtils#getComponentByDomNode` method
 
-Could not find any Gondel component in namespace ${namespace} on node ${firstNode}. This usually happens when the DOM content was modified by a third-party tool. Use `isComponentMounted()` to check if the component is mounted.
+#### Why does this error occur?
+Could not find any Gondel component in namespace dedicated on a certain DOM node . This usually happens when the DOM content was modified by a third-party tool. 
+
+#### How can I solve this issue?
+First check your code why the existing component could be unmounted or made unavailable. If you can't change this behaviour or prevent your application from this use the `isComponentMounted()` method to check if the component is mounted.
+
+```ts
+import * as React from 'react';
+import { isComponentMounted, getComponentByDomNode } from '@gondel/core';
+import { Button } from './Button';
+
+class Form extends React.Component<{}> {
+    private ref: HTMLButtonElement;
+
+    doSomethingWithButton() {
+        const isButtonMounted = isComponentMounted(this.ref, Button);
+        
+        if(isButtonMounted) {
+            getComponentByDomNode(this.ref, Button)._ctx.style.border = '1px solid red';
+        }
+    }
+
+    render() {
+        <button data-g-name="Button" ref={(ref: HTMLButtonElement) => this.ref = ref}></button>
+    }
+}
+```
 
 ### Invalid handler name
+
+> This error occurs in the `GondelDecorators#EventListener` method
 
 Invalid handler name '${handler}' use '_${handler}' instead.
