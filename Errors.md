@@ -156,3 +156,33 @@ const doesNotWork = (val: number, data: IWorksData, done: (result: number) => nu
     setTimeout(done.bind(null, [val * data.multiplier]), 1000);
 };
 ```
+
+# @gondel/plugin-media-queries
+
+## Smallest viewport must not be Infinity
+
+#### Why does this error occur?
+The smallest provided viewport must not be set to Infinity. This should only happen if the user did a miss configuration with only a single breakpoint which is set to `Infinity`.
+
+#### How can I fix this issue?
+Provide a valid configuration with valid breakpoints.
+
+```ts
+import { initMediaQueriesPlugin } from '@gondel/plugin-media-queries';
+
+// this will cause an error because only breakpoint
+// defined is set to Infinity.
+initMediaQueriesPlugin({ 
+    breakPoints: {
+        xxlarge: Infinity,
+    }
+});
+
+// works!
+initMediaQueriesPlugin({ 
+    breakPoints: {
+        xxsmall: 480,
+        xxlarge: Infinity,
+    }
+});
+```
