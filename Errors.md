@@ -25,15 +25,26 @@ class Form extends React.Component<{}> {
     private ref: HTMLButtonElement;
 
     doSomethingWithButton() {
+        // check the mounting status of the Gondel component
         const isButtonMounted = isComponentMounted(this.ref, Button);
         
         if(isButtonMounted) {
+            // only get the component if it's available
             getComponentByDomNode(this.ref, Button)._ctx.style.border = '1px solid red';
         }
     }
 
+    componentDidMount() {
+        setTimeout(() => {
+            this.ref.remove();
+        }, 300);
+    }
+
     render() {
-        <button data-g-name="Button" ref={(ref: HTMLButtonElement) => this.ref = ref}></button>
+        <button
+            data-g-name="Button"
+            ref={(ref: HTMLButtonElement) => this.ref = ref}>
+        </button>
     }
 }
 ```
