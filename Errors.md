@@ -11,7 +11,7 @@ tbd.
 > This error occurs in the `GondelDomUtils#getComponentByDomNode` method
 
 #### Why does this error occur?
-Could not find any Gondel component in namespace dedicated on a certain DOM node . This usually happens when the DOM content was modified by a third-party tool. 
+Could not find any Gondel component in namespace dedicated on a certain DOM node. This usually happens when there is no `data-namespace-name` name on the node or the DOM content was modified by a third-party tool. 
 
 #### How can I solve this issue?
 First check your code why the existing component could be unmounted or made unavailable. If you can't change this behaviour or prevent your application from this use the `isComponentMounted()` method to check if the component is mounted.
@@ -42,7 +42,7 @@ class Form extends React.Component<{}> {
 
     render() {
         <button
-            data-g-name="Button"
+            data-g-name="Button" {/* this is important! */}
             ref={(ref: HTMLButtonElement) => this.ref = ref}>
         </button>
     }
