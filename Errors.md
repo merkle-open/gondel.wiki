@@ -104,3 +104,25 @@ class Something extends GondelBaseComponent {
     }
 }
 ```
+
+## Async plugin listener
+> This error occurs in the `GondelPluginUtils#fireGondelPluginEvent` method
+
+#### Why does this error occur?
+
+#### How can I solve this issue?
+Make sure your plugin does not return a promise or basically work asynchron.
+
+```ts
+interface IWorksData {
+    multiplier: number
+}
+
+const works = (val: number, data: IWorksData, done: (result: number) => number) => {
+    done(val * data.multiplier);
+};
+
+const doesNotWork = (val: number, data: IWorksData, done: (result: number) => number) => {
+    setTimeout(done.bind(null, [val * data.multiplier]), 1000);
+};
+```
