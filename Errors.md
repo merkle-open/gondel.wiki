@@ -49,6 +49,36 @@ class Form extends React.Component<{}> {
 }
 ```
 
+## No component for namespace
+> This error occurs in the `GondelDomUtils#getComponentName` method
+
+#### Why does this error occur?
+The component which is beeing used does not have a mapping to the dedicated namespace.
+
+#### How can I solve this issue?
+Register the component in all used namespaces.
+
+```ts
+import { GondelBaseComponent, Component, getComponentByDomNode } from '@gondel/core';
+
+@Component('OnlyScoped', 'scoped')
+class OnlyScoped extends GondelBaseComponent {}
+
+@Component('ScopedGlobal)
+@Component('ScopedGlobal, 'scoped')
+class ScopedGlobal extends GondelBaseComponent {}
+
+// this will throw the error because OnlyScoped does not have
+// a mapping for the namespace 'g' (default)!
+getComponentByDomNode(someNode, OnlyScoped);
+
+// this will work!
+getComponentByDomNode(someNode, ScopedGlobal);
+getComponentByDomNode(someNode, ScopedGlobal, 'scoped');
+getComponentByDomNode(someNode, OnlyScoped, 'scoped');
+```
+
+
 ## Unregistered component has no identifier
 > This error occurs in the `GondelDomUtils#getComponentName` method
 
