@@ -1,13 +1,13 @@
-## @gondel/core
+# @gondel/core
 
 All error descriptions below are related to the `@gondel/core` package.
 
-### Boot failed, <component> is not registered
+## Boot failed, <component> is not registered
 > This error occurs in the `GondelComponentStarter#constructComponent` method
 
 tbd.
 
-### Component not found in DOM
+## Component not found in DOM
 > This error occurs in the `GondelDomUtils#getComponentByDomNode` method
 
 #### Why does this error occur?
@@ -49,7 +49,7 @@ class Form extends React.Component<{}> {
 }
 ```
 
-### Unregistered component has no identifier
+## Unregistered component has no identifier
 > This error occurs in the `GondelDomUtils#getComponentName` method
 
 #### Why does this error occur?
@@ -73,13 +73,13 @@ MyComponent.__identification = {};
 registerComponent('MyComponent', MyComponent, 'myNamespace');
 ```
 
-### Invalid handler name
+## Invalid handler name
 
 > This error occurs in the `GondelDecorators#EventListener` method
 
 Invalid handler name '${handler}' use '_${handler}' instead.
 
-### Invalid event name
+## Invalid event name
 
 > This error occurs in the `GondelEventEmitter#triggerPublicEvent` method.
 
