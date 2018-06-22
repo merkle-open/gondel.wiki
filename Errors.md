@@ -49,6 +49,30 @@ class Form extends React.Component<{}> {
 }
 ```
 
+### Unregistered component has no identifier
+> This error occurs in the `GondelDomUtils#getComponentName` method
+
+#### Why does this error occur?
+This issue occurs if the component class is missing the static private value `__identification` which defines its mapping to different namespaces. The value is set by the `@Component` decorator and/or by the `GondelBaseComponent` base class.
+
+#### How can I solve this issue?
+Make sure you use the `@Component` decorator and extend the `GondelBaseComponent`. If you're using ordinary JavaScript and not typescript and won't extend the `GondelBaseComponent` class, provide a static object `__identification` in your class.
+
+```js
+import { registerComponent } from '@gondel/core';
+
+class MyComponent {
+    someMethod() {
+        return 'Some value!';
+    }
+}
+
+// provide the identification map
+MyComponent.__identification = {}; 
+
+registerComponent('MyComponent', MyComponent, 'myNamespace');
+```
+
 ### Invalid handler name
 
 > This error occurs in the `GondelDecorators#EventListener` method
@@ -66,10 +90,10 @@ The event you'd like to trigger may not be valid in terms of Gondel's event guid
 Make sure your public event starts with the namespace of the component, followed by the event. The string must be written camelCase.
 
 ```ts
-import { GondelComponent, Component } from '@gondel/core';
+import { GondelBaseComponent, Component } from '@gondel/core';
 
 @Component('MyComponent', 'myNamespace')
-class Something extends GondelComponent {
+class Something extends GondelBaseComponent {
     _triggerPublicEvent() {
         // wrong, doesn't use the right namespace/convention
         triggerPublicEvent('myEvent'); 
